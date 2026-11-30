@@ -50,6 +50,8 @@ let
     builtins.concatLists
     (builtins.attrValues (builtins.mapAttrs (host: builtins.map (f host)) hostKeys));
 in {
+  inherit publicKeys;
+
   authorizedKeys = builtins.mapAttrs (_: builtins.map (name: publicKeys.${name})) authorizedByHost;
 
   nixosKnownHosts = builtins.listToAttrs (perHost (host: key: {
