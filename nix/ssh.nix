@@ -5,29 +5,28 @@ let
     termius-faraday = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMNOYm8dmSXKjgaBQDWCnSvcsGyiJILX3Vwejmkm150+ faraday";
     nyx = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXW6vsDRgI/AiOdGnQOTyiz1uLFL0o66u0Ahcw9VWyd luis@quinones.pro";
     rose = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEZKS1brwUIxDsIipGgEl/7yS9/hZS9sqOfhn0YIsBgl luis@quinones.pro";
-    dazzle-faraday = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOy0naPj/yYMQtfKt/geDwWyS16IujRV3UbC4P2xQalE";
-    dazzle-emu = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ3S+kasCN9Y1Eb9S3bOPaLMYx+yfQ/2b/DoPZUlJjav spectacle-emu";
+    upgrade-faraday = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOy0naPj/yYMQtfKt/geDwWyS16IujRV3UbC4P2xQalE";
     chimera = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKtobOaVrzJaUrOCHJvIWliJQubMYp+UQLJM6/oJxiyo luisnquin@chimera";
   };
 
   authorizedByHost = {
     nyx = [
       "termius-faraday"
-	  "dazzle-faraday"
+      "upgrade-faraday"
       "rose"
       "chimera"
     ];
 
     rose = [
-      "dazzle-emu"
       "nyx"
       "termius-faraday"
+      "upgrade-faraday"
     ];
 
     chimera = [
       "nyx"
       "termius-faraday"
-      "dazzle-faraday"
+      "upgrade-faraday"
     ];
   };
 
