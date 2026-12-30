@@ -1,5 +1,6 @@
 let
   chimera = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL9xH4LrR9K3lTDtFN4Rysi33AungKN3w2YgjquBDmz3";
+  turing = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMw2GQ4N7cGmwGbpnxGQXW4GQMoh71nRppsMGer6UZKN";
 
   publicKeys = {
     termius-faraday = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMNOYm8dmSXKjgaBQDWCnSvcsGyiJILX3Vwejmkm150+ faraday";
@@ -28,6 +29,11 @@ let
       "termius-faraday"
       "upgrade-faraday"
     ];
+
+    turing = [
+      "nyx"
+      "upgrade-faraday"
+    ];
   };
 
   hostKeys = {
@@ -43,6 +49,8 @@ let
     "[chimera]:998" = [chimera];
     "[chimera.local]:998" = [chimera];
     "[nyx]:357" = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOmOBB3kxAzXibpKvqZAkNAkvSNKRPrCePXlxDGB6CT7"];
+    "[turing]:963" = [turing];
+    "[turing.local]:963" = [turing];
   };
 
   perHost = f:
